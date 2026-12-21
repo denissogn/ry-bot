@@ -1,22 +1,60 @@
-# Secrets
-.env
-.env.*
+# ---- Secrets ---------------------------------------------------------------
+# .env holds the bot token. Only the empty template is shared.
+.env*
 !.env.example
+*.pem
+*.key
 
-# Your saved data
+# ---- Saved and private data ------------------------------------------------
+# Everything in data/ stays private unless it is listed here, so wishlists and
+# listening history can't be shared by accident. If you add a new album list
+# that should be on GitHub, add a line for it.
+data/*
+!data/albums.json
+!data/rym_links.json
+
+# Databases, wherever they are
 *.db
-*.db-shm
-*.db-wal
-data/backups/
-data/bot.lock
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+backups/
 
-# Python
+# ---- Virtual environments --------------------------------------------------
+# Covers .venv, .venv-1, .venv-2 and so on
 .venv*/
-venv/
-__pycache__/
-*.pyc
+venv*/
+env/
 
-# System and editor
-.DS_Store
-Thumbs.db
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Logs and temporary files ----------------------------------------------
+logs/
+*.log
+*.pid
+*.lock
+*.tmp
+*.bak
+*.swp
+*~
+
+# ---- Editors ---------------------------------------------------------------
+.vscode/
+*.code-workspace
 .idea/
+
+# ---- Operating systems -----------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+desktop.ini

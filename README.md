@@ -1,194 +1,308 @@
-# ry: a music companion for Discord
+<p align="center">
+  <img src="assets/banner.jpeg" alt="ry banner: a turquoise wave logo on midnight blue" width="100%">
+</p>
 
-Shows what your server is playing on Spotify, links it to Rate Your Music (RYM), and helps
-people find something new. Every command starts with `.ry`.
+<h1 align="center">ry</h1>
 
-It's free to run. There is no Spotify, Last.fm or RYM key to get.
+<p align="center">
+  <strong>A music companion for Discord.</strong><br>
+  See what your server is playing on Spotify, look it up on Rate Your Music, and find the next album.
+</p>
 
-- **[COMMANDS.md](COMMANDS.md)**: every command, with its slash version and short names
-- **[HOSTING.md](HOSTING.md)**: keeping it online, and backing up your data
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-1F7DBD?style=flat-square&labelColor=0D1031&logo=python&logoColor=49B5C3" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/discord.py-2.7%2B-1F7DBD?style=flat-square&labelColor=0D1031&logo=discord&logoColor=49B5C3" alt="discord.py 2.7 or newer">
+  <img src="https://img.shields.io/badge/SQLite-storage-1F7DBD?style=flat-square&labelColor=0D1031&logo=sqlite&logoColor=49B5C3" alt="SQLite storage">
+  <img src="https://img.shields.io/badge/API_keys-none_needed-1F7DBD?style=flat-square&labelColor=0D1031" alt="No API keys needed">
+</p>
 
-## Updating from version 1
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="HOSTING.md">Hosting</a>
+</p>
 
-1. **Stop the bot** with Ctrl+C.
-2. **Replace the files.** Keep your `.env` and your `data/ry.db`.
-3. **Install the one new package**, Pillow, which reads and draws pictures. `Start
-   Bot.command` does this for you. Or, with the virtual environment active:
-   `python -m pip install -r requirements.txt`
-4. **Add a contact to `.env`**. See [CONTACT](#settings) below. This fixes the Wikidata 403.
-5. **Start the bot.** It updates `data/ry.db` the first time, and saves a copy in
-   `data/backups/` before it does. Wishlists, battles and albums of the day are all kept.
+---
 
-If the update fails, nothing in the database is changed.
+ry reads the Spotify status that Discord already shows on people's profiles. From that it can
+link the album on Rate Your Music (RYM), show its tracklist and credits, suggest something
+similar, or save it for later.
 
-## Setting it up from scratch
+You run it yourself, and it's free to run. Apart from your own Discord bot token, there are no
+keys to get: not for Spotify, Last.fm or RYM.
 
-You need a Discord application that is already in your server.
+## Features
 
-1. **Install Python 3.13** from [python.org/downloads](https://www.python.org/downloads/).
-   On Windows, tick **Add python.exe to PATH**.
-2. **Turn on the intents.** In the [Developer Portal](https://discord.com/developers/applications)
-   open your app, then **Bot**. Switch on **Presence**, **Server Members** and **Message
-   Content**, and save.
-3. **Make your settings file.** Copy `.env.example` and name the copy `.env`.
-4. **Add your token.** On the **Bot** page choose **Reset Token**, copy it, and put it after
-   `DISCORD_TOKEN=` in `.env`. Never post it anywhere, including in an AI chat.
-5. **Start it.**
-   - **Mac:** double-click `Start Bot.command`. It sets everything else up by itself.
-   - **Windows, or by hand:**
-     ```
-     python -m venv .venv
-     .venv\Scripts\activate        (Mac: source .venv/bin/activate)
-     python -m pip install -r requirements.txt
-     python main.py
-     ```
+**Now playing**
+- Album cards for you or anyone in the server, coloured to match the cover
+- A list of everyone listening right now
+- Links to the album on other music sites, and lyrics searches
 
-It's online when you see `Ready. Logged in as ...`. Press **Ctrl+C** to stop. Restart it
-after changing any file, because code is only read at startup.
+**Album details**
+- Tracklists, record labels, credits and full discographies
+- Cover art at the largest size available
 
-In each channel the bot needs **View Channel**, **Send Messages**, **Embed Links** and
-**Attach Files**. To be seen, people need Spotify linked in Discord under **Settings >
-Connections**, with **Display Spotify as your status** on.
+**Discovery**
+- Recommendations from the artist you're playing, or by genre, year or decade
+- Similar artists, lesser-known picks, and albums released on today's date
+- An album of the day, which can be posted to a channel automatically
+- RYM charts filtered by genre, year and decade
 
-## Settings
+**Your listening**
+- An optional, private history of songs and albums, with top artists and albums
+- Collages of your most played covers, at 3×3, 5×5 or 7×7
+- A wishlist you can shuffle, or share if you choose
 
-All of these go in `.env`. Only the token is required.
+**With friends**
+- A cover-guessing quiz, 24-hour album votes, and direct recommendations
 
-| Name | What it does |
+Every command works typed (`.ry`) or as a slash command (`/ry`). Lists have page buttons, and
+misspelt commands get a suggestion.
+
+## Screenshots
+
+<!--
+  To show screenshots: put them in assets/screenshots/ with the names used below. Then delete
+  everything from the start of this comment to END OF NOTE, the closing arrow after the
+  table, and the sentence saying they haven't been added.
+  END OF NOTE
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="assets/screenshots/now-playing.png" alt="Now playing card"><br><sub><code>.ry</code></sub></td>
+    <td width="50%" align="center"><img src="assets/screenshots/recommendation.png" alt="Album recommendation"><br><sub><code>.ry rec shoegaze 90s</code></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="assets/screenshots/tracklist.png" alt="Album tracklist"><br><sub><code>.ry tracklist</code></sub></td>
+    <td width="50%" align="center"><img src="assets/screenshots/collage.png" alt="Album cover collage"><br><sub><code>.ry collage 3x3</code></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="assets/screenshots/quiz.png" alt="Album cover quiz"><br><sub><code>.ry quiz</code></sub></td>
+    <td width="50%" align="center"><img src="assets/screenshots/help.png" alt="Help menu"><br><sub><code>.ry help</code></sub></td>
+  </tr>
+</table>
+-->
+
+Screenshots haven't been added yet.
+
+## Commands
+
+A few to start with. **[COMMANDS.md](COMMANDS.md)** has all of them, with slash versions and
+short names.
+
+| Command | What it does |
 | --- | --- |
-| `DISCORD_TOKEN` | Your bot's password |
-| `CONTACT` | An email or web page of yours, such as a GitHub profile. **Wikidata refuses requests without one**, so it stays off until this is set. Sent only to the music data services. |
-| `AOTD_TIMEZONE` | Decides what "today" is, such as `Europe/London` |
-| `DAILY_TIME` | When the album of the day is posted, such as `09:00` |
-| `EMBED_COLOUR` | Colour used when a cover has none, such as `1F3B73` |
-| `LINK_EDITORS` | Who else may use `.ry setlink`. Discord user IDs, separated by commas |
-| `SLASH_COMMANDS` | `on` or `off` |
-| `DATABASE_PATH` | Where to keep saved data. Mostly for hosting services |
+| `.ry` | Show what you're playing |
+| `.ry @user` | Show what someone else is playing |
+| `.ry who` | See who's listening in the server |
+| `.ry tracklist` | List the songs on the current album |
+| `.ry discography Slowdive` | Browse an artist's releases |
+| `.ry rec` | Get an album based on who you're playing |
+| `.ry rec trip hop 90s` | Get an album by genre and decade |
+| `.ry chart shoegaze 1990s` | Open a RYM chart |
+| `.ry save` | Save the current album to your wishlist |
+| `.ry quiz 1990s` | Guess albums from their covers |
+| `.ry battle Slowdive - Souvlaki \| Ride - Nowhere` | Start a vote |
+| `.ry help collage` | Explain one command |
 
-Limits, timings and cooldowns are in `config.py`.
+## Installation
 
-## How RYM links work
+### 1. Create the bot in Discord
 
-RYM has no public API and doesn't allow scraping, so this bot never opens the site. For each
-album or artist it uses the first of these that has an answer:
+1. In the [Discord Developer Portal](https://discord.com/developers/applications), create an
+   application and open its **Bot** page.
+2. Under **Privileged Gateway Intents**, turn on **Presence**, **Server Members** and
+   **Message Content**, then save.
+3. Invite it to your server from the **OAuth2** page, with the `bot` and
+   `applications.commands` scopes and these permissions: **View Channels**, **Send Messages**,
+   **Embed Links** and **Attach Files**.
 
-1. A page someone checked, with `.ry setlink` or in `data/rym_links.json`
-2. The page recorded by MusicBrainz's editors
-3. The page recorded by Wikidata's editors
-4. If none is on record, two buttons: **Search on RYM**, which always works, and
-   **Suggested RYM page**, an address built from the names. It may not exist, and always says so.
+### 2. Get the code
 
-**Open on RYM** only ever appears for pages from 1 to 3. The bot also won't claim to be sure
-when it can't be, such as a title track that was also released as a single.
+Install [Python](https://www.python.org/downloads/) 3.10 or newer. 3.13 is recommended. On
+Windows, tick **Add python.exe to PATH** in the installer.
 
-If a link is wrong or missing, play the album, open the right page on RYM, and use
-`.ry setlink <address>`. Undo it with `.ry setlink remove`.
-
-## Where information comes from
-
-| Information | Source |
-| --- | --- |
-| Song, artist, album, cover | Spotify, through Discord |
-| Release dates, genres on `.ry`, labels, tracklists, credits, discographies | MusicBrainz |
-| Similar artists | ListenBrainz |
-| Larger covers | Cover Art Archive |
-| Genres on suggestions | This bot's own list, or MusicBrainz tags. Each card says which. |
-| RYM | Links only. Nothing is ever read from it. |
-
-These are kept by volunteers, so some albums have gaps. The bot says so rather than guessing.
-
-`.ry obscure` uses a hand-picked list, because no free service shares dependable popularity
-numbers.
-
-## Listening history and privacy
-
-History is **off for everyone** until they run `.ry tracking on` themselves.
-
-- **What's saved:** song, artist, album, cover, link and time. Nothing else.
-- **What counts as a play:** 30 seconds of listening, or half the song if that's shorter.
-  Paused time doesn't count. Playing a song again from the start is a new play.
-- **Who sees it:** only you. Typed commands answer in your direct messages, and slash
-  commands answer invisibly. Share it with `.ry privacy history public`.
-- **Stopping:** `.ry tracking off` stops at once. `.ry deletehistory` erases everything.
-- **It's never complete.** The bot only sees songs while it's online and Discord shows your
-  Spotify status. It never works around anyone's Discord privacy settings.
-
-Whoever runs the bot can open the database file, so only turn this on with a host you trust.
-If you're the host, tell people that too.
-
-## Folder structure
+Then choose **Code > Download ZIP** on this page and unzip it, or clone it:
 
 ```
-ry-bot/
-├── Start Bot.command       Double-click to start, on a Mac
-├── main.py                 Starts the bot and explains setup mistakes
-├── config.py               Limits, timings and looks
-├── requirements.txt        The packages to install
-├── .env.example            Template for your private .env
-├── data/
-│   ├── albums.json         The album list
-│   ├── rym_links.json      RYM pages checked by hand
-│   ├── ry.db               Saved data. Appears on first run
-│   └── backups/            Copies of ry.db
-├── scripts/backup.py       Saves a copy of ry.db
-└── bot/
-    ├── client.py           The bot: intents, startup, shutdown
-    ├── group.py            Attaches commands to .ry
-    ├── errors.py           Problems the bot can explain, and their wording
-    ├── cogs/               The commands
-    │   ├── spotify.py      .ry, artist, who, lyrics
-    │   ├── albums.py       cover, tracklist, label, credits, discography, links, setlink
-    │   ├── discovery.py    rec, roulette, obscure, anniversary, similar, aotd, search, chart, genre
-    │   ├── history.py      tracking, privacy, recent, history, top lists, collage, deletehistory
-    │   ├── wishlist.py     save, wishlist, shuffle, unsave
-    │   ├── social.py       recommend, quiz, battle
-    │   ├── server.py       dailychannel, and the daily post itself
-    │   ├── utility.py      help, ping, info
-    │   ├── slash.py        /ry commands, which run the typed ones
-    │   └── errors.py       Friendly messages when something goes wrong
-    ├── services/           Where information comes from
-    │   ├── spotify.py      Reads Spotify activity from Discord
-    │   ├── lookup.py       Gathers everything about the current album at once
-    │   ├── rym.py          Finds and builds RYM links
-    │   ├── musicbrainz.py  Albums, artists, tracklists, credits
-    │   ├── wikidata.py     RYM addresses
-    │   ├── listenbrainz.py Similar artists
-    │   ├── covers.py       Larger artwork
-    │   ├── colours.py      Picks a colour from a cover
-    │   ├── platforms.py    Links to other music sites
-    │   ├── catalog.py      Reads albums.json
-    │   ├── recommend.py    Chooses albums to suggest
-    │   ├── history.py      Decides what counts as a play
-    │   ├── collage.py      Draws collages
-    │   ├── wishlist.py     Saves albums
-    │   └── http.py         Time limits, retries, caching, rate limits
-    ├── database/
-    │   ├── schema.sql      The tables
-    │   ├── migrations.py   Updates older databases safely
-    │   └── db.py           All reading and writing
-    ├── ui/                 Embeds, buttons, pages, quiz and battle
-    └── utils/              Names, filters and background work
+git clone https://github.com/csxrr/ry-bot.git
+cd ry-bot
 ```
 
-## Make it yours
+### 3. Add your token
 
-- **Add an album:** copy a line in `data/albums.json` and edit it. Every line except the
-  last ends with a comma. Add `"obscure": true` to use it for `.ry obscure`.
-- **Add a command:** copy a short one, such as `search` in `bot/cogs/discovery.py`. It joins
-  `.ry` and the help menu by itself. For a slash version, add a line to `bot/cogs/slash.py`.
+1. Copy `.env.example` and name the copy `.env`.
+2. On the **Bot** page choose **Reset Token**, copy the token, and put it after
+   `DISCORD_TOKEN=` in `.env`.
 
-## If something goes wrong
+> [!CAUTION]
+> The token gives full control of your bot. Never post it, screenshot it or commit it. If it
+> leaks, use **Reset Token** straight away, which stops the old one working.
+
+### 4. Start it
+
+**macOS:** double-click `Start Bot.command`. The first time, it creates a virtual environment
+and installs what the bot needs. If macOS blocks it, choose **System Settings > Privacy &
+Security > Open Anyway**.
+
+**Windows**
+
+```
+py -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+**Linux, or macOS by hand**
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+The bot is online when you see `Ready. Logged in as ...`. Press **Ctrl+C** to stop it, and
+restart it after changing any file.
+
+### 5. Let the bot see your Spotify
+
+Discord has two separate settings for this, and the second is easy to miss:
+
+1. **Your account:** in **User Settings > Connections**, link Spotify and turn on **Display
+   Spotify as your status**.
+2. **Each server:** right-click the server's name, choose **Privacy Settings** and turn on
+   **Activity Status**. If it's off, your music can show everywhere else while the bot sees
+   nothing in that server.
+
+Then play something and send `.ry`.
+
+## Configuration
+
+Settings live in `.env`. Only the token is required.
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `DISCORD_TOKEN` | | Your bot's token |
+| `CONTACT` | Empty | An email or web page of yours. Wikidata refuses requests without one, so it stays off until this is set. Sent only to the services the bot requests data from. |
+| `AOTD_TIMEZONE` | `UTC` | Decides what "today" is, such as `Europe/London` |
+| `DAILY_TIME` | `09:00` | When the album of the day is posted |
+| `EMBED_COLOUR` | `1F3B73` | Used when a cover has no clear colour |
+| `LINK_EDITORS` | Empty | User IDs, besides the owner, who may use `.ry setlink` |
+| `SLASH_COMMANDS` | `on` | `on` or `off` |
+| `DATABASE_PATH` | `data/ry.db` | Where saved data is kept |
+
+Limits, timings and cooldowns are in [`config.py`](config.py). The album list is
+[`data/albums.json`](data/albums.json), and you can add your own.
+
+## Hosting
+
+The bot is online only while it's running. **[HOSTING.md](HOSTING.md)** covers keeping it up on a
+Mac, a Linux server, a Raspberry Pi or an app hosting service, along with backups and token safety.
+
+To back up saved data at any time, run `python scripts/backup.py`.
+
+## Rate Your Music links
+
+RYM has no public API and doesn't allow scraping, so **the bot never opens the site**. It can't
+show ratings, rankings or reviews. It only links to pages, using the first of these that has an
+answer:
+
+1. A page checked by hand, saved with `.ry setlink` or listed in `data/rym_links.json`
+2. The page recorded by MusicBrainz
+3. The page recorded by Wikidata
+4. Two buttons: **Search on RYM**, and **Suggested RYM page**, an address built from the names
+
+**Open on RYM** appears only for the first three. A suggested page may not exist, and the card
+says so. The bot also falls back to a search when it can't be certain, such as when a title
+track was released as a single too. Expect searches to be common.
+
+## Privacy
+
+Listening history is **off for everyone** until they turn it on with `.ry tracking on`.
+
+| Question | Answer |
+| --- | --- |
+| **What's saved** | Song, artist, album, cover, link and time |
+| **What counts** | 30 seconds of listening, or half the song if that's shorter |
+| **Who can see it** | Only you, unless you run `.ry privacy history public` |
+| **Where replies go** | Your direct messages, or invisibly with slash commands |
+| **How to stop** | `.ry tracking off` stops it, and `.ry deletehistory` erases it |
+
+- History is never complete. The bot only sees songs while it's online and Discord shows your
+  Spotify status, and it never works around Discord's privacy settings.
+- Wishlists are private from other members until you share them. `.ry wishlist` still replies in
+  the channel where you use it.
+- Everything is stored in one file on the machine running the bot. Whoever hosts it can open that
+  file, so if you host it for others, let them know.
+
+## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| `The package ... isn't installed` | Use `Start Bot.command`, or activate `.venv` and run the install line again |
-| `The bot is already running in another window` | Stop the other one first |
+| "No Spotify activity" while music is playing | Check **both** settings in [step 5](#5-let-the-bot-see-your-spotify), above all the per-server one. Make sure you aren't set to Invisible. |
+| The bot is online but silent | Check its permissions in that channel, and that **Message Content** is on |
+| `The bot's intents are switched off` | Turn on all three intents in [step 1](#1-create-the-bot-in-discord) |
 | `Discord rejected the bot token` | Reset the token and put the new one in `.env` |
-| `The bot's intents are switched off` | Do step 2 of the setup |
-| `Wikidata refused the request (403)` | Set `CONTACT` in `.env` to a real email or full web address |
-| `CONTACT is empty` at startup | Not an error. Set it to find more exact RYM pages |
-| Online, but silent | Check the channel permissions above |
-| "No Spotify activity" while playing | Check your Spotify connection, and that you aren't set to Invisible |
+| `The package ... isn't installed` | Activate the virtual environment and run the install line again |
+| `The bot is already running in another window` | Stop the other copy first |
+| `CONTACT is empty` or `Wikidata refused the request (403)` | Set `CONTACT` to a real email or full web address, then restart |
 | `/ry` doesn't appear | Restart Discord. If it's still missing, invite the bot again with the `applications.commands` scope |
-| History commands say they can't message you | Allow direct messages from the server, or use the slash version |
-| Replies are slow the first time | MusicBrainz allows about one request a second. Answers are then saved |
+| History replies don't arrive | Allow direct messages from the server, or use the slash command |
+| The first reply about an album is slow | MusicBrainz allows about one request a second. Answers are then saved |
+
+<details>
+<summary><strong>Project structure</strong></summary>
+
+```
+ry-bot/
+├── Start Bot.command     Starts the bot on a Mac
+├── main.py               Starts the bot and explains setup mistakes
+├── config.py             Limits, timings and defaults
+├── assets/               Logo, banner and screenshots
+├── data/
+│   ├── albums.json       The album list
+│   └── rym_links.json    RYM pages checked by hand
+├── scripts/backup.py     Copies the database safely
+└── bot/
+    ├── client.py         Startup, shutdown and intents
+    ├── cogs/             The commands, one file per category
+    ├── services/         MusicBrainz, RYM links, history, collages and more
+    ├── database/         Tables, upgrades and queries
+    ├── ui/               Embeds, buttons and pages
+    └── utils/            Names and filters
+```
+
+A new command added to a file in `bot/cogs/` joins `.ry` and the help menu by itself. Older
+databases are upgraded at startup, after a copy is saved to `data/backups/`.
+
+</details>
+
+## Data sources
+
+| Source | Used for |
+| --- | --- |
+| Spotify, through Discord | The current song, artist, album and cover |
+| [MusicBrainz](https://musicbrainz.org) | Dates, genres, labels, tracklists, credits and discographies |
+| [ListenBrainz](https://listenbrainz.org) | Similar artists |
+| [Cover Art Archive](https://coverartarchive.org) | Larger artwork |
+| [Wikidata](https://www.wikidata.org) | RYM page addresses |
+| This project's own list | Curated suggestions, including `.ry obscure`, and their genre tags |
+
+Most of these are kept by volunteers, so some albums have gaps. The bot says when something is
+missing instead of guessing. Similar artists use an experimental ListenBrainz service that may change.
+
+## Disclaimer
+
+ry is an independent project. It isn't affiliated with, endorsed by or sponsored by Discord,
+Spotify, Rate Your Music or any of the data sources above. Names and artwork belong to their owners.
+
+<p align="center">
+  <br>
+  <img src="assets/logo.jpeg" alt="ry logo" width="72">
+</p>
