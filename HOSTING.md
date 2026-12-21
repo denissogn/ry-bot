@@ -5,7 +5,7 @@ simplest to most dependable.
 
 | Where | Cost | Online |
 | --- | --- | --- |
-| Your Mac, with `Start Bot.command` | Free | While your Mac is awake |
+| Your own computer, with a launcher | Free | While it's awake |
 | A spare computer or Raspberry Pi at home | Free after buying it | All day, if your internet is |
 | A small Linux server (VPS) | A few pounds a month, depending on the provider | All day |
 | An app hosting service | Varies | All day, if it has a **persistent disk** |
@@ -13,7 +13,9 @@ simplest to most dependable.
 The bot is small. The cheapest server with 512 MB of memory should be plenty.
 
 Only ever run one copy. Two copies with the same token answer everything twice. Stop
-the one on your Mac before starting one on a server.
+the one on your computer before starting one on a server.
+
+If you run it for other people, read [PRIVACY.md](PRIVACY.md) too.
 
 ## On your Mac
 
@@ -22,13 +24,21 @@ Double-click **Start Bot.command**.
 - **The first time**, macOS may refuse to open it. Open **System Settings > Privacy &
   Security**, scroll down and choose **Open Anyway**.
 - **"You don't have permission"** means the file lost its permission to run. In a
-  terminal in this folder: `chmod +x "Start Bot.command"`
+  terminal in this folder: `chmod +x "Start Bot.command" start.sh`
 - **To stop**, press Ctrl+C in its window.
 - **To restart**, stop it and double-click it again. Do this after changing any file.
 
 It stops the Mac going to sleep by itself, but closing the lid still puts it to sleep.
 
+## On Windows
+
+Double-click **Start Bot.bat**. Press Ctrl+C in its window to stop it, and answer **Y** if Windows asks
+to terminate the batch job. To keep the bot online, set the computer not to sleep in
+**Settings > System > Power**.
+
 ## On a Linux server or Raspberry Pi
+
+To try it out, run `./start.sh`. The steps below keep it running all the time.
 
 These steps are for Ubuntu, Debian and Raspberry Pi OS. You need Python 3.10 or newer.
 

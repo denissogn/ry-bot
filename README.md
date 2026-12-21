@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-1F7DBD?style=flat-square&labelColor=0D1031&logo=python&logoColor=49B5C3" alt="Python 3.10 or newer">
   <img src="https://img.shields.io/badge/discord.py-2.7%2B-1F7DBD?style=flat-square&labelColor=0D1031&logo=discord&logoColor=49B5C3" alt="discord.py 2.7 or newer">
   <img src="https://img.shields.io/badge/SQLite-storage-1F7DBD?style=flat-square&labelColor=0D1031&logo=sqlite&logoColor=49B5C3" alt="SQLite storage">
-  <img src="https://img.shields.io/badge/API_keys-none_needed-1F7DBD?style=flat-square&labelColor=0D1031" alt="No API keys needed">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-1F7DBD?style=flat-square&labelColor=0D1031" alt="MIT licence"></a>
 </p>
 
 <p align="center">
@@ -23,7 +23,8 @@
   <a href="#configuration">Configuration</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="HOSTING.md">Hosting</a>
+  <a href="HOSTING.md">Hosting</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 ---
@@ -32,8 +33,12 @@ ry reads the Spotify status that Discord already shows on people's profiles. Fro
 link the album on Rate Your Music (RYM), show its tracklist and credits, suggest something
 similar, or save it for later.
 
-You run it yourself, and it's free to run. Apart from your own Discord bot token, there are no
-keys to get: not for Spotify, Last.fm or RYM.
+It's free to run. Apart from your own Discord bot token, there are no keys to get: not for
+Spotify, Last.fm or RYM.
+
+> [!NOTE]
+> **Self-hosted project:** ry is distributed as a self-hosted Discord bot. No publicly hosted
+> instance is provided. Users are responsible for configuring and running their own instances.
 
 ## Features
 
@@ -121,33 +126,53 @@ short names.
    `applications.commands` scopes and these permissions: **View Channels**, **Send Messages**,
    **Embed Links** and **Attach Files**.
 
-### 2. Get the code
+### 2. Download it
 
-Install [Python](https://www.python.org/downloads/) 3.10 or newer. 3.13 is recommended. On
-Windows, tick **Add python.exe to PATH** in the installer.
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer. 3.13 is recommended. On
+   Windows, tick **Add python.exe to PATH** in the installer.
+2. Open the [latest release](https://github.com/csxrr/ry-bot/releases/latest) and download **Source
+   code (zip)**.
+3. Unzip it somewhere permanent, such as your Documents folder.
 
-Then choose **Code > Download ZIP** on this page and unzip it, or clone it:
+Or clone it with Git:
 
 ```
 git clone https://github.com/csxrr/ry-bot.git
-cd ry-bot
 ```
 
-### 3. Add your token
+### 3. Run the launcher
 
-1. Copy `.env.example` and name the copy `.env`.
-2. On the **Bot** page choose **Reset Token**, copy the token, and put it after
-   `DISCORD_TOKEN=` in `.env`.
+| System | Launcher | How to run it |
+| --- | --- | --- |
+| Windows | `Start Bot.bat` | Double-click it |
+| macOS | `Start Bot.command` | Double-click it |
+| Linux | `start.sh` | Run `./start.sh` in a terminal in the project folder |
+
+The first run makes your settings file, `.env`, and stops so you can fill it in. It never replaces
+one that already exists.
+
+- **Windows** may show a SmartScreen warning. Choose **More info > Run anyway**.
+- **macOS** may block it. Choose **System Settings > Privacy & Security > Open Anyway**.
+
+### 4. Add your token and start
+
+1. On the **Bot** page in the Developer Portal, choose **Reset Token** and copy the token.
+2. Open `.env` in a text editor, put the token after `DISCORD_TOKEN=`, and save. Files starting with
+   a dot are hidden on macOS. Press **Cmd + Shift + .** in Finder to see them.
+3. Run the launcher again. It creates a virtual environment in `.venv`, installs what the bot needs,
+   and starts it.
+
+The bot is online when you see `Ready. Logged in as ...`. Press **Ctrl+C** to stop it, and restart it
+after changing any file.
 
 > [!CAUTION]
 > The token gives full control of your bot. Never post it, screenshot it or commit it. If it
 > leaks, use **Reset Token** straight away, which stops the old one working.
 
-### 4. Start it
+<details>
+<summary><strong>Setting it up by hand instead</strong></summary>
 
-**macOS:** double-click `Start Bot.command`. The first time, it creates a virtual environment
-and installs what the bot needs. If macOS blocks it, choose **System Settings > Privacy &
-Security > Open Anyway**.
+Copy `.env.example` to `.env` and add your token, then:
 
 **Windows**
 
@@ -158,7 +183,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-**Linux, or macOS by hand**
+**macOS and Linux**
 
 ```
 python3 -m venv .venv
@@ -167,8 +192,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-The bot is online when you see `Ready. Logged in as ...`. Press **Ctrl+C** to stop it, and
-restart it after changing any file.
+</details>
 
 ### 5. Let the bot see your Spotify
 
@@ -181,6 +205,12 @@ Discord has two separate settings for this, and the second is easy to miss:
    nothing in that server.
 
 Then play something and send `.ry`.
+
+### Updating
+
+Read the [changelog](CHANGELOG.md), stop the bot, and download the new release. Copy your `.env`,
+`data/ry.db` and any other files starting with `ry.db` into the new folder, then run the launcher. If you changed the files in `data/`, copy
+those too. With Git, run `git pull` instead.
 
 ## Configuration
 
@@ -225,6 +255,8 @@ track was released as a single too. Expect searches to be common.
 ## Privacy
 
 Listening history is **off for everyone** until they turn it on with `.ry tracking on`.
+**[PRIVACY.md](PRIVACY.md)** lists everything the bot stores and sends, and what to tell people if you
+run it for others.
 
 | Question | Answer |
 | --- | --- |
@@ -238,18 +270,20 @@ Listening history is **off for everyone** until they turn it on with `.ry tracki
   Spotify status, and it never works around Discord's privacy settings.
 - Wishlists are private from other members until you share them. `.ry wishlist` still replies in
   the channel where you use it.
-- Everything is stored in one file on the machine running the bot. Whoever hosts it can open that
-  file, so if you host it for others, let them know.
+- Everything is stored in one file on the machine running the bot, and whoever hosts it can open that
+  file. The developer has no access to anyone else's copy.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
 | "No Spotify activity" while music is playing | Check **both** settings in [step 5](#5-let-the-bot-see-your-spotify), above all the per-server one. Make sure you aren't set to Invisible. |
+| "Python 3.10 or newer isn't installed" | Install it from [python.org](https://www.python.org/downloads/), then run the launcher again |
+| The launcher can't create the virtual environment on Linux | Run `sudo apt install python3-venv`, then try again |
 | The bot is online but silent | Check its permissions in that channel, and that **Message Content** is on |
 | `The bot's intents are switched off` | Turn on all three intents in [step 1](#1-create-the-bot-in-discord) |
 | `Discord rejected the bot token` | Reset the token and put the new one in `.env` |
-| `The package ... isn't installed` | Activate the virtual environment and run the install line again |
+| `The package ... isn't installed` | Run the launcher, which installs anything missing |
 | `The bot is already running in another window` | Stop the other copy first |
 | `CONTACT is empty` or `Wikidata refused the request (403)` | Set `CONTACT` to a real email or full web address, then restart |
 | `/ry` doesn't appear | Restart Discord. If it's still missing, invite the bot again with the `applications.commands` scope |
@@ -261,7 +295,9 @@ Listening history is **off for everyone** until they turn it on with `.ry tracki
 
 ```
 ry-bot/
-├── Start Bot.command     Starts the bot on a Mac
+├── Start Bot.bat         Starts the bot on Windows
+├── Start Bot.command     Starts the bot on a Mac, using start.sh
+├── start.sh              Starts the bot on Linux
 ├── main.py               Starts the bot and explains setup mistakes
 ├── config.py             Limits, timings and defaults
 ├── assets/               Logo, banner and screenshots
@@ -297,10 +333,17 @@ databases are upgraded at startup, after a copy is saved to `data/backups/`.
 Most of these are kept by volunteers, so some albums have gaps. The bot says when something is
 missing instead of guessing. Similar artists use an experimental ListenBrainz service that may change.
 
+## Licence
+
+The code is released under the [MIT licence](LICENSE).
+
+That covers this project's own work only. Third-party names, logos, trademarks and album artwork belong
+to their owners. The Python packages it installs and the data it fetches keep their own licences and terms.
+
 ## Disclaimer
 
 ry is an independent project. It isn't affiliated with, endorsed by or sponsored by Discord,
-Spotify, Rate Your Music or any of the data sources above. Names and artwork belong to their owners.
+Spotify, Rate Your Music or any of the data sources above.
 
 <p align="center">
   <br>

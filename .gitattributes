@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
+# Store text files consistently
 * text=auto
+
+# Launchers only work with the line endings of the system they are for
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+
+# Never convert images
+*.jpeg binary
+*.jpg binary
+*.png binary
