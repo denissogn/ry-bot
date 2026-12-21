@@ -1,0 +1,25 @@
+{
+  "_readme": "Exact RYM pages. Only add a page after opening it in your browser and copying its address.",
+  "albums": [
+    {"artist": "JAY-Z", "album": "American Gangster", "url": "https://rateyourmusic.com/release/album/jay_z/american_gangster/"},
+    {"artist": "Joji", "album": "SMITHEREENS", "url": "https://rateyourmusic.com/release/album/joji/smithereens/"}
+  ],
+  "artists": {
+    "LSD March": "https://rateyourmusic.com/artist/lsd_march"
+  },
+  "genres": {
+    "Bakersfield Sound": "https://rateyourmusic.com/genre/bakersfield-sound/",
+    "Dark Ambient": "https://rateyourmusic.com/genre/dark-ambient/",
+    "Deep Soul": "https://rateyourmusic.com/genre/deep-soul/",
+    "Gospel": "https://rateyourmusic.com/genre/gospel/",
+    "Melodic Black Metal": "https://rateyourmusic.com/genre/melodic-black-metal/",
+    "Pop": "https://rateyourmusic.com/genre/pop/",
+    "Rock and Roll": "https://rateyourmusic.com/genre/rock-and-roll/",
+    "Serialism": "https://rateyourmusic.com/genre/serialism/",
+    "Shoegaze": "https://rateyourmusic.com/genre/shoegaze/",
+    "Ska": "https://rateyourmusic.com/genre/ska/",
+    "Techno": "https://rateyourmusic.com/genre/techno/",
+    "Vaporwave": "https://rateyourmusic.com/genre/vaporwave/",
+    "West Coast Hip Hop": "https://rateyourmusic.com/genre/west-coast-hip-hop/"
+  }
+}
