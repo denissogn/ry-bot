@@ -134,7 +134,7 @@ Changes I've made: [anything different from the original code, or none]
 
 Listening history is off unless you turn it on with .ry tracking on.
 To have all your data deleted, contact me at the address above.
-What the bot stores: https://github.com/csxrr/ry-bot/blob/main/PRIVACY.md
+What the bot stores: https://github.com/denissogn/ry-bot/blob/main/PRIVACY.md
 ```
 
 ### Look after the data

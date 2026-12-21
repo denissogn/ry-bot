@@ -92,4 +92,4 @@ commit history here.
 
 - `.ry artist` later gained support for an artist's name or an @mention.
 
-[2.0.0]: https://github.com/csxrr/ry-bot/releases/tag/v2.0.0
+[2.0.0]: https://github.com/denissogn/ry-bot/releases/tag/v2.0.0

@@ -130,14 +130,14 @@ short names.
 
 1. Install [Python](https://www.python.org/downloads/) 3.10 or newer. 3.13 is recommended. On
    Windows, tick **Add python.exe to PATH** in the installer.
-2. Open the [latest release](https://github.com/csxrr/ry-bot/releases/latest) and download **Source
+2. Open the [latest release](https://github.com/denissogn/ry-bot/releases/latest) and download **Source
    code (zip)**.
 3. Unzip it somewhere permanent, such as your Documents folder.
 
 Or clone it with Git:
 
 ```
-git clone https://github.com/csxrr/ry-bot.git
+git clone https://github.com/denissogn/ry-bot.git
 ```
 
 ### 3. Run the launcher
